@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 15px/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #16202b; }
+button, input, select { font: inherit; color: inherit; background: #fff; border: 1px solid #aab4be; border-radius: 4px; padding: .3rem .6rem; }
+button { cursor: pointer; }
+button:disabled, input:disabled, select:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid #1d5c8a; outline-offset: 1px; }
+input[type="number"] { width: 7rem; }
+p, ul { margin: .5rem 0; }
+ul { padding-left: 1.2rem; }
+h2 { font-size: 1.1rem; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.row + .row { margin-top: .5rem; }
+label { max-width: 100%; }
+input[type="file"] { border: 0; padding: 0; max-width: 100%; }
+span.row:empty { display: none; }
+
+header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #aab4be; padding: .6rem max(1rem, 50% - 30rem); font-size: 1.1rem; }
+header.energized { background: #fdf0d5; border-bottom: 4px solid #8a5300; }
+#status { flex: 1 1 14rem; }
+#estop { background: #c0201a; border-color: #7d100c; color: #fff; font-weight: 700; font-size: 1.35rem; line-height: 1.2; padding: .4rem 2rem; }
+#estop small { display: block; font-size: .8rem; font-weight: 400; }
+/* Reserved like the message line, so the page does not jump when the advice changes. */
+#next { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-height: 1.9rem; margin: .3rem 0 0; font-weight: 600; }
+#next button { font-size: 1rem; font-weight: 400; padding: .1rem .6rem; }
+/* One line is always reserved, so a first message does not move the buttons below it. */
+#messages { list-style: none; padding: 0; margin: .3rem 0 0; min-height: 1.4em; }
+#messages li { padding: 0 .4rem; }
+#messages .fault { background: #c0201a; color: #fff; font-weight: 700; }
+#messages .bad { color: #c0201a; }
+#messages .warn { color: #8a5300; font-weight: 600; }
+#messages .ok { color: #17693f; }
+
+main, #confirm { max-width: 62rem; margin: 0 auto; padding: .5rem 1rem 1rem; }
+#readings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap: .35rem 1.5rem; margin: .5rem 0 .75rem; font-size: 1.1rem; }
+#readings div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding-bottom: .1rem; border-bottom: 1px solid #e4e8ec; }
+#readings dt { color: #55616d; }
+#readings dd { margin: 0; font-size: 1.3rem; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+#readings .wide { grid-column: span 2; }
+@media (max-width: 31rem) { #readings .wide { grid-column: auto; } } /* one column: spanning two would overflow */
+#reset-turns, nav button { font-size: 1.1rem; }
+nav { display: flex; gap: .25rem; margin: 1rem 0 .5rem; border-bottom: 1px solid #aab4be; }
+nav button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; }
+nav button[aria-pressed="true"] { border-bottom-color: #1d5c8a; font-weight: 600; }
+
+.scroll { overflow-x: auto; margin-top: .5rem; }
+table { width: 100%; border-collapse: collapse; margin-bottom: .5rem; }
+th, td { text-align: left; padding: .15rem .4rem; border-bottom: 1px solid #e4e8ec; }
+.group th { padding-top: .6rem; }
+td input, td select { width: 100%; min-width: 6rem; max-width: 12rem; padding: .1rem .3rem; }
+tr.differs td:nth-child(2), tr.differs td:nth-child(3) { background: #fdf0d5; color: #8a5300; font-weight: 600; }
+tr.edited td:first-child { box-shadow: inset 3px 0 #1d5c8a; }
+.danger { color: #c0201a; margin-left: auto; }
+
+#why { color: #55616d; }
+#profile-problems, #cal-blockers, #motion-blockers, #motion-notes, #confirm-warnings { color: #8a5300; }
+#cal-progress { font-weight: 600; }
+#log { list-style: none; padding: 0; max-height: 14rem; overflow: auto; font-size: .85rem; }
+#confirm-calls { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+#confirm-error { color: #c0201a; }

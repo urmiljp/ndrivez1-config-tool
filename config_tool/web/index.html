@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="config-token" content="__TOKEN__">
+  <title>NDrive Z1 config tool</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header id="top">
+    <div class="row">
+      <select id="port" aria-label="Serial port"></select>
+      <button id="connect">Connect</button>
+      <span id="status" role="status">Starting</span>
+      <button id="estop">E-STOP <small>Esc / Space</small></button>
+    </div>
+    <p id="next"><span id="next-text"></span> <button id="next-go" hidden></button></p>
+    <ul id="messages" aria-live="polite"></ul>
+  </header>
+
+  <main id="main">
+    <dl id="readings"></dl>
+    <button id="reset-turns">Reset turned</button>
+
+    <nav>
+      <button data-tab="settings" aria-pressed="true">Settings</button>
+      <button data-tab="calibration" aria-pressed="false">Calibration</button>
+      <button data-tab="motion" aria-pressed="false">Motion</button>
+    </nav>
+
+    <section data-panel="settings">
+      <div class="row">
+        <label>Motor profile <select id="profile"></select></label>
+        <label>Import profile <input id="import" type="file" accept=".json,application/json"></label>
+        <button id="export">Export profile</button>
+      </div>
+      <div class="row">
+        <label>New profile name <input id="export-name" maxlength="80" spellcheck="false"></label>
+        <button id="export-driver">Export driver settings</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Setting</th><th>Driver</th><th>Profile</th><th>New value</th></tr></thead>
+          <tbody id="settings"></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <button id="apply-edits">Apply new values</button>
+        <button id="apply-profile">Apply profile</button>
+        <button id="save">Save to EEPROM</button>
+        <button id="erase" class="danger">Factory reset</button>
+      </div>
+      <p id="why"></p>
+      <div class="row">
+        <label>New node ID <input id="node-id" type="number" min="0" max="127" step="1"></label>
+        <button id="change-node">Change node ID</button>
+      </div>
+      <ul id="profile-problems"></ul>
+    </section>
+
+    <section data-panel="calibration" hidden>
+      <p>Encoder check first: press Reset turned, turn the rotor once by hand, and read about 360° in both
+        directions. Calibrate turns the motor by itself: keep the rotor free and this tab visible.</p>
+      <div class="row">
+        <button id="calibrate">Calibrate</button>
+        <button id="cal-save">Save to EEPROM</button>
+        <button id="clear-errors">Clear errors</button>
+      </div>
+      <p id="cal-progress"></p>
+      <ul id="cal-blockers"></ul>
+    </section>
+
+    <section data-panel="motion" hidden>
+      <p><strong>Pulling the USB cable or a frozen PC does not stop the motor: be ready to cut power.</strong>
+        Stop, E-STOP, Esc, Space and leaving this browser tab do stop it. Torque built up by holding the rotor off target is
+        released when you let go.</p>
+      <p id="limits"></p>
+      <p>Angle is 0 to 360°. Position moves go there the short way, at most 180°. To keep turning, use Velocity.</p>
+      <div class="row">
+        <button id="activate">Activate</button>
+        <button id="stop-motion">Stop</button>
+        <button id="restore" hidden>Restore limits</button>
+      </div>
+      <ul id="motion-blockers"></ul>
+      <div class="row">
+        <label>Mode <select id="mode"></select></label>
+        <span id="mode-fields" class="row"></span>
+        <button id="send">Send</button>
+      </div>
+      <p id="motion-command"></p>
+      <ul id="motion-notes"></ul>
+    </section>
+
+    <details id="log-box">
+      <summary>Log</summary>
+      <ul id="log"></ul>
+    </details>
+  </main>
+
+  <section id="confirm" hidden aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p>The tool will make exactly these driver calls:</p>
+    <ul id="confirm-calls"></ul>
+    <ul id="confirm-warnings"></ul>
+    <label id="confirm-word-row">Type <strong id="confirm-word"></strong> to confirm
+      <input id="confirm-typed" autocomplete="off" spellcheck="false"></label>
+    <p id="confirm-error" role="alert"></p>
+    <div class="row">
+      <button id="confirm-cancel">Cancel</button>
+      <button id="confirm-ok">Confirm</button>
+    </div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>

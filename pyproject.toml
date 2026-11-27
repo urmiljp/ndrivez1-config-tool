@@ -1,0 +1,10 @@
+[project]
+name = "ndrive-config-tool"
+version = "0.1.0"
+description = "Local web page to set up, calibrate and test an NDrive Z1 motor driver"
+requires-python = "==3.10.*"
+license = {text = "MIT"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

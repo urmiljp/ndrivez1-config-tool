@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "5010 360 kV, 4S",
+  "driver": "NDrive Z1",
+  "firmware": ["0.3.3"],
+  "notes": "Preset for a 5010 360 kV motor (7 pole pairs), onboard MA732, 4S battery and 2 ohm external brake resistor. Check that your motor, supply and brake resistor match before applying it.",
+  "supply": {"min_v": 13.2, "max_v": 17.0},
+  "motion": {"max_speed_dps": 1300, "max_torque_nm": 0.08, "velocity_integrator": 3.0},
+  "settings": {
+    "motor": {"pole_pairs": 7, "kv": 360, "current_limit_a": 10.0},
+    "calibration": {"voltage_v": 3.0, "current_a": 5.0},
+    "motor_encoder": {"type": 1, "resolution": 16384, "use_index": false},
+    "gearbox": {"ratio": 1.0},
+    "dc_bus": {"undervoltage_v": 13.2, "overvoltage_v": 25.0},
+    "regen": {"trip_a": 5.0},
+    "brake_resistor": {"enabled": true, "resistance_ohm": 2.0},
+    "current_bandwidth": {"bandwidth": 1000.0},
+    "position_gain": {"pos_gain": 100.0},
+    "velocity_gains": {"vel_gain": 0.0314, "vel_integrator_gain": 0.0784},
+    "startup": {"index_search": false, "encoder_matching": false, "closed_loop": false}
+  }
+}

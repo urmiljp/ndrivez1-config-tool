@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv*/
+vendor/
+logs/
+
+# Yours, not the project's: imported profiles and what the probes measured on your driver.
+# A probe record unlocks motion, so one driver's record must never reach another through git.
+config_tool/motor_profiles/user/
+docs/driver_behaviour.json
+docs/driver_behaviour.md
+
+# Local notes and pictures.
+screenshots/
+.vscode/
